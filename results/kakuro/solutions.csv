@@ -1,0 +1,10 @@
+﻿board,row,col,value,valid
+kakuro5,1,1,1,True
+kakuro5,1,2,3,True
+kakuro5,2,1,2,True
+kakuro5,2,2,1,True
+kakuro5,2,3,4,True
+kakuro5,2,4,3,True
+kakuro5,3,2,5,True
+kakuro5,3,3,2,True
+kakuro5,3,4,6,True

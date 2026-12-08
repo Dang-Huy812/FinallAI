@@ -1,0 +1,101 @@
+{
+  "benchmark": [
+    {
+      "board": "kakuro5",
+      "config": "no heuristic",
+      "time_s": 0.0001013333,
+      "assignments": 54.0,
+      "backtracks": 45.0,
+      "correct": 1.0
+    },
+    {
+      "board": "kakuro5",
+      "config": "MRV only",
+      "time_s": 7.61e-05,
+      "assignments": 54.0,
+      "backtracks": 45.0,
+      "correct": 1.0
+    },
+    {
+      "board": "kakuro5",
+      "config": "MRV+degree+LCV+FC",
+      "time_s": 0.0001020667,
+      "assignments": 13.0,
+      "backtracks": 4.0,
+      "correct": 1.0
+    },
+    {
+      "board": "kakuro5",
+      "config": "MRV+degree+LCV+MAC",
+      "time_s": 0.0004062667,
+      "assignments": 9.0,
+      "backtracks": 0.0,
+      "correct": 1.0
+    }
+  ],
+  "solutions": [
+    {
+      "board": "kakuro5",
+      "row": 1,
+      "col": 1,
+      "value": 1,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 1,
+      "col": 2,
+      "value": 3,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 2,
+      "col": 1,
+      "value": 2,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 2,
+      "col": 2,
+      "value": 1,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 2,
+      "col": 3,
+      "value": 4,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 2,
+      "col": 4,
+      "value": 3,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 3,
+      "col": 2,
+      "value": 5,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 3,
+      "col": 3,
+      "value": 2,
+      "valid": true
+    },
+    {
+      "board": "kakuro5",
+      "row": 3,
+      "col": 4,
+      "value": 6,
+      "valid": true
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "decision": [
+    {
+      "depth": 1,
+      "config": "Minimax",
+      "time_s": 0.0005333,
+      "nodes": 36,
+      "action": "MOVE_UP",
+      "nodes_vs_minimax": 1.0,
+      "same_action_as_minimax": true
+    },
+    {
+      "depth": 1,
+      "config": "AlphaBeta",
+      "time_s": 0.0001618,
+      "nodes": 11,
+      "action": "MOVE_UP",
+      "nodes_vs_minimax": 0.3055555556,
+      "same_action_as_minimax": true
+    },
+    {
+      "depth": 1,
+      "config": "HeuristicMinimax",
+      "time_s": 0.0007311,
+      "nodes": 36,
+      "action": "FIRE",
+      "nodes_vs_minimax": 1.0,
+      "same_action_as_minimax": false
+    },
+    {
+      "depth": 1,
+      "config": "HeuristicAlphaBeta",
+      "time_s": 0.0003309,
+      "nodes": 11,
+      "action": "FIRE",
+      "nodes_vs_minimax": 0.3055555556,
+      "same_action_as_minimax": false
+    },
+    {
+      "depth": 2,
+      "config": "Minimax",
+      "time_s": 0.0148108,
+      "nodes": 1125,
+      "action": "MOVE_UP",
+      "nodes_vs_minimax": 1.0,
+      "same_action_as_minimax": true
+    },
+    {
+      "depth": 2,
+      "config": "AlphaBeta",
+      "time_s": 0.0010834,
+      "nodes": 76,
+      "action": "MOVE_UP",
+      "nodes_vs_minimax": 0.0675555556,
+      "same_action_as_minimax": true
+    },
+    {
+      "depth": 2,
+      "config": "HeuristicMinimax",
+      "time_s": 0.0213267,
+      "nodes": 1125,
+      "action": "FIRE",
+      "nodes_vs_minimax": 1.0,
+      "same_action_as_minimax": false
+    },
+    {
+      "depth": 2,
+      "config": "HeuristicAlphaBeta",
+      "time_s": 0.0023237,
+      "nodes": 76,
+      "action": "FIRE",
+      "nodes_vs_minimax": 0.0675555556,
+      "same_action_as_minimax": false
+    },
+    {
+      "depth": 3,
+      "config": "Minimax",
+      "time_s": 0.4313896,
+      "nodes": 32796,
+      "action": "MOVE_UP",
+      "nodes_vs_minimax": 1.0,
+      "same_action_as_minimax": true
+    },
+    {
+      "depth": 3,
+      "config": "AlphaBeta",
+      "time_s": 0.0100151,
+      "nodes": 680,
+      "action": "MOVE_UP",
+      "nodes_vs_minimax": 0.0207342359,
+      "same_action_as_minimax": true
+    },
+    {
+      "depth": 3,
+      "config": "HeuristicMinimax",
+      "time_s": 0.610702,
+      "nodes": 32796,
+      "action": "FIRE",
+      "nodes_vs_minimax": 1.0,
+      "same_action_as_minimax": false
+    },
+    {
+      "depth": 3,
+      "config": "HeuristicAlphaBeta",
+      "time_s": 0.0113496,
+      "nodes": 397,
+      "action": "FIRE",
+      "nodes_vs_minimax": 0.0121051348,
+      "same_action_as_minimax": false
+    }
+  ],
+  "vs_random": [
+    {
+      "config": "Minimax",
+      "depth": 2,
+      "games": 3,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1,
+      "avg_turns": 8.6666666667,
+      "avg_nodes": 6218.0,
+      "avg_time_s": 0.081333
+    },
+    {
+      "config": "AlphaBeta",
+      "depth": 2,
+      "games": 3,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1,
+      "avg_turns": 8.6666666667,
+      "avg_nodes": 595.6666666667,
+      "avg_time_s": 0.0084396667
+    },
+    {
+      "config": "HeuristicMinimax",
+      "depth": 2,
+      "games": 3,
+      "wins": 3,
+      "draws": 0,
+      "losses": 0,
+      "avg_turns": 3.0,
+      "avg_nodes": 2151.0,
+      "avg_time_s": 0.0404715
+    },
+    {
+      "config": "HeuristicAlphaBeta",
+      "depth": 2,
+      "games": 3,
+      "wins": 3,
+      "draws": 0,
+      "losses": 0,
+      "avg_turns": 3.0,
+      "avg_nodes": 172.0,
+      "avg_time_s": 0.0054288333
+    }
+  ],
+  "duel": [
+    {
+      "player0": "Minimax",
+      "player1": "AlphaBeta",
+      "depth": 2,
+      "result": "draw",
+      "turns": 10,
+      "nodes0": 6769,
+      "nodes1": 633,
+      "time0_s": 0.0865845,
+      "time1_s": 0.0090098
+    },
+    {
+      "player0": "Minimax",
+      "player1": "HeuristicMinimax",
+      "depth": 2,
+      "result": "player1",
+      "turns": 4,
+      "nodes0": 3121,
+      "nodes1": 3121,
+      "time0_s": 0.0412178,
+      "time1_s": 0.0599806
+    },
+    {
+      "player0": "Minimax",
+      "player1": "HeuristicAlphaBeta",
+      "depth": 2,
+      "result": "player1",
+      "turns": 4,
+      "nodes0": 3121,
+      "nodes1": 215,
+      "time0_s": 0.0412831,
+      "time1_s": 0.0071036
+    },
+    {
+      "player0": "AlphaBeta",
+      "player1": "Minimax",
+      "depth": 2,
+      "result": "draw",
+      "turns": 10,
+      "nodes0": 651,
+      "nodes1": 6769,
+      "time0_s": 0.0109036,
+      "time1_s": 0.0886286
+    },
+    {
+      "player0": "AlphaBeta",
+      "player1": "HeuristicMinimax",
+      "depth": 2,
+      "result": "player1",
+      "turns": 4,
+      "nodes0": 486,
+      "nodes1": 3121,
+      "time0_s": 0.0079232,
+      "time1_s": 0.0606309
+    },
+    {
+      "player0": "AlphaBeta",
+      "player1": "HeuristicAlphaBeta",
+      "depth": 2,
+      "result": "player1",
+      "turns": 4,
+      "nodes0": 486,
+      "nodes1": 215,
+      "time0_s": 0.0071215,
+      "time1_s": 0.0060416
+    },
+    {
+      "player0": "HeuristicMinimax",
+      "player1": "Minimax",
+      "depth": 2,
+      "result": "player0",
+      "turns": 4,
+      "nodes0": 3121,
+      "nodes1": 3121,
+      "time0_s": 0.060476,
+      "time1_s": 0.0424354
+    },
+    {
+      "player0": "HeuristicMinimax",
+      "player1": "AlphaBeta",
+      "depth": 2,
+      "result": "player0",
+      "turns": 4,
+      "nodes0": 3121,
+      "nodes1": 464,
+      "time0_s": 0.0586697,
+      "time1_s": 0.0066651
+    },
+    {
+      "player0": "HeuristicMinimax",
+      "player1": "HeuristicAlphaBeta",
+      "depth": 2,
+      "result": "draw",
+      "turns": 3,
+      "nodes0": 3160,
+      "nodes1": 180,
+      "time0_s": 0.0597021,
+      "time1_s": 0.0053658
+    },
+    {
+      "player0": "HeuristicAlphaBeta",
+      "player1": "Minimax",
+      "depth": 2,
+      "result": "player0",
+      "turns": 4,
+      "nodes0": 215,
+      "nodes1": 3121,
+      "time0_s": 0.0070036,
+      "time1_s": 0.0419704
+    },
+    {
+      "player0": "HeuristicAlphaBeta",
+      "player1": "AlphaBeta",
+      "depth": 2,
+      "result": "player0",
+      "turns": 4,
+      "nodes0": 215,
+      "nodes1": 464,
+      "time0_s": 0.0062735,
+      "time1_s": 0.0074884
+    },
+    {
+      "player0": "HeuristicAlphaBeta",
+      "player1": "HeuristicMinimax",
+      "depth": 2,
+      "result": "draw",
+      "turns": 3,
+      "nodes0": 180,
+      "nodes1": 3160,
+      "time0_s": 0.0049843,
+      "time1_s": 0.0600891
+    }
+  ]
+}
