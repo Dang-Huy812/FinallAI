@@ -77,6 +77,7 @@ class GameState:
     def __init__(self, w, h, tanks, bases, walls, bullets=(), turn=0, max_turns=200):
         self.w, self.h, self.tanks, self.bases, self.walls = w, h, tanks, bases, walls
         self.bullets, self.turn, self.max_turns = list(bullets), turn, max_turns
+        self.trails = []
 
     @classmethod
     def from_map(cls, rows=MAP, tank_hp=6, base_hp=9, wall_hp=3, max_turns=200):
@@ -124,11 +125,13 @@ class GameState:
         return s
 
     def fly(self, b):
+        start, hit = b.pos, False
         for _ in range(3):
             b.pos = add(b.pos, b.dir.value)
-            if self.absorb(b.pos):
-                return True
-        return False
+            if hit := self.absorb(b.pos):
+                break
+        self.trails.append((start, b.pos, hit))
+        return hit
 
     def absorb(self, p):
         if not self.inside(p):

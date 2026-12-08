@@ -1,20 +1,20 @@
 import pygame
 
 THEME = {
-    'bg': (18, 22, 30),
-    'panel': (27, 33, 45),
-    'card': (34, 41, 56),
-    'card_hover': (46, 56, 76),
-    'border': (62, 74, 98),
-    'text': (236, 240, 248),
-    'muted': (152, 164, 188),
-    'accent': (88, 154, 255),
-    'accent_hover': (112, 172, 255),
-    'ok': (72, 199, 142),
-    'warn': (245, 184, 65),
-    'danger': (239, 98, 108),
-    'row_alt': (31, 38, 52),
-    'header': (40, 49, 68),
+    'bg': (242, 248, 255),
+    'panel': (255, 255, 255),
+    'card': (236, 244, 255),
+    'card_hover': (214, 232, 255),
+    'border': (190, 212, 240),
+    'text': (45, 65, 95),
+    'muted': (105, 125, 155),
+    'accent': (66, 146, 240),
+    'accent_hover': (96, 168, 250),
+    'ok': (40, 170, 110),
+    'warn': (222, 135, 20),
+    'danger': (230, 80, 95),
+    'row_alt': (244, 249, 255),
+    'header': (222, 236, 255),
 }
 
 _FONTS = {}
@@ -228,7 +228,7 @@ class TabBar:
             r = self._tab_rect(i)
             act = i == self.active
             draw_rect(surface, r, THEME['accent'] if act else THEME['card'], radius=7, border=1, border_color=THEME['border'])
-            TextLabel(r.inflate(-8, 0), name, 14, (15, 20, 30) if act else THEME['text'], True, 'center').draw(surface)
+            TextLabel(r.inflate(-8, 0), name, 14, (255, 255, 255) if act else THEME['text'], True, 'center').draw(surface)
 
 
 class TableView:

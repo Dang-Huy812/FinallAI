@@ -1,8 +1,9 @@
 import threading
 import pandas as pd
 import pygame
+from common.art import sprite
 from common.screen import MetricsTab, Screen
-from common.ui import THEME, Button, Selector, Slider, TabBar, TableView, TextLabel, draw_rect, font
+from common.ui import THEME, Button, Selector, Slider, TabBar, TableView, TextLabel, draw_rect
 from nqueens.core import Board, CNFBuilder, HeuristicMinConflicts, MinConflicts, SatSolver
 from nqueens.report import run as run_report
 
@@ -12,11 +13,11 @@ class NQueensScreen(Screen):
 
     def __init__(self, manager):
         self.manager = manager
-        self.back_btn = Button((24, 18, 110, 36), 'Về menu', lambda: self.manager.go('menu'))
+        self.back_btn = Button((24, 18, 110, 36), 'Menu (Esc)', self.manager.pause)
         self.tabs = TabBar((160, 18, 340, 36), ['Mô phỏng', 'Số liệu'])
         self.n_slider = Slider((724, 154, 240, 20), 4, 40, 8, 1, 'Kích thước N', on_change=lambda _: self._reset_board())
         self.algo_sel = Selector((984, 142, 250, 34), self.ALGOS, 0, label='Thuật toán')
-        self.solve_btn = Button((724, 198, 110, 36), 'Giải', self._solve, THEME['accent'], THEME['accent_hover'], (15, 20, 30))
+        self.solve_btn = Button((724, 198, 110, 36), 'Giải', self._solve, THEME['accent'], THEME['accent_hover'], (255, 255, 255))
         self.step_btn = Button((844, 198, 120, 36), 'Từng bước', self._step_once)
         self.play_btn = Button((974, 198, 110, 36), 'Play', self._toggle_play)
         self.cmp_btn = Button((1094, 198, 140, 36), 'So sánh nhanh', self._quick_compare)
@@ -128,6 +129,9 @@ class NQueensScreen(Screen):
 
         threading.Thread(target=worker, daemon=True).start()
 
+    def reset(self):
+        self._reset_board()
+
     def handle(self, event):
         if self.back_btn.handle(event) or self.tabs.handle(event):
             return
@@ -163,23 +167,17 @@ class NQueensScreen(Screen):
         for r in range(n):
             for c in range(n):
                 rect = pygame.Rect(int(ox + c * cell), int(oy + r * cell), int(cell) + 1, int(cell) + 1)
-                col = (54, 64, 86) if (r + c) % 2 == 0 else (36, 43, 59)
+                col = (255, 255, 255) if (r + c) % 2 == 0 else (205, 230, 252)
                 if len(self.queens) == n and self.queens[c] == r and c in bad:
-                    col = (140, 48, 58)
+                    col = (255, 190, 196)
                 elif c == hl_col:
-                    col = (58, 88, 130) if (r + c) % 2 == 0 else (44, 68, 102)
+                    col = (255, 242, 190) if (r + c) % 2 == 0 else (250, 230, 155)
                 pygame.draw.rect(surface, col, rect)
         if len(self.queens) == n:
-            rad = max(2, int(cell * 0.34))
-            f = font(max(10, int(cell * 0.55)), True) if cell >= 16 else None
+            size = max(8, int(cell * 0.92))
             for c, r in enumerate(self.queens):
-                cx = int(ox + (c + 0.5) * cell)
-                cy = int(oy + (r + 0.5) * cell)
-                q_col = THEME['danger'] if c in bad else THEME['warn']
-                pygame.draw.circle(surface, q_col, (cx, cy), rad)
-                if f:
-                    img = f.render('Q', True, (20, 24, 34))
-                    surface.blit(img, (cx - img.get_width() // 2, cy - img.get_height() // 2))
+                img = sprite('queen', size)
+                surface.blit(img, img.get_rect(center=(int(ox + (c + 0.5) * cell), int(oy + (r + 0.5) * cell))))
 
     def draw(self, surface):
         surface.fill(THEME['bg'])

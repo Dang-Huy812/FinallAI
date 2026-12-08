@@ -1,26 +1,29 @@
 import threading
 import time
 import pygame
+from common.art import BLUE, GOLD, RED, sprite
 from common.screen import MetricsTab, Screen
-from common.ui import THEME, Button, Selector, Slider, TabBar, TextLabel, draw_rect, font
+from common.ui import THEME, Button, Selector, Slider, TabBar, TextLabel, draw_rect
 from tank.game import Action, Direction, GameState
 from tank.players import AGENT_DIR, AgentLoader, HumanAgent, registry
 from tank.report import run as run_report
 
 
 class TankScreen(Screen):
+    CELL = 44
+    ANGLES = {Direction.UP: 0, Direction.LEFT: 90, Direction.DOWN: 180, Direction.RIGHT: 270}
     P1_KEYS = {pygame.K_w: Action.MOVE_UP, pygame.K_s: Action.MOVE_DOWN, pygame.K_a: Action.MOVE_LEFT, pygame.K_d: Action.MOVE_RIGHT, pygame.K_SPACE: Action.FIRE}
     P2_KEYS = {pygame.K_UP: Action.MOVE_UP, pygame.K_DOWN: Action.MOVE_DOWN, pygame.K_LEFT: Action.MOVE_LEFT, pygame.K_RIGHT: Action.MOVE_RIGHT, pygame.K_RETURN: Action.FIRE, pygame.K_KP_ENTER: Action.FIRE}
 
     def __init__(self, manager):
         self.manager = manager
-        self.back_btn = Button((24, 18, 110, 36), 'Về menu', lambda: self.manager.go('menu'))
+        self.back_btn = Button((24, 18, 110, 36), 'Menu (Esc)', self.manager.pause)
         self.tabs = TabBar((160, 18, 340, 36), ['Chơi / Mô phỏng', 'Số liệu'])
         self.reg = registry()
         names = list(self.reg.keys())
         self.p1_sel = Selector((804, 142, 430, 34), names, names.index('Human') if 'Human' in names else 0, lambda _: self._restart(), 'P1 (Xanh)')
         self.p2_sel = Selector((804, 188, 430, 34), names, names.index('HeuristicAlphaBeta') if 'HeuristicAlphaBeta' in names else 0, lambda _: self._restart(), 'P2 (Đỏ)')
-        self.restart_btn = Button((804, 238, 136, 36), 'Bắt đầu lại', self._restart, THEME['accent'], THEME['accent_hover'], (15, 20, 30))
+        self.restart_btn = Button((804, 238, 136, 36), 'Bắt đầu lại', self._restart, THEME['accent'], THEME['accent_hover'], (255, 255, 255))
         self.pause_btn = Button((950, 238, 136, 36), 'Tạm dừng', self._toggle_pause)
         self.step_btn = Button((1096, 238, 138, 36), 'Bước từng lượt', self._step_once)
         self.reload_btn = Button((804, 286, 200, 34), 'Tải lại agents/', self._reload_agents)
@@ -67,6 +70,7 @@ class TankScreen(Screen):
 
     def _restart(self):
         self.state = GameState.from_map()
+        self.prev, self.anim, self.booms = self.state, 1.0, []
         self.agents = [self.reg[self.p1_sel.value](0), self.reg[self.p2_sel.value](1)]
         self.paused = False
         self.pause_btn.text = 'Tạm dừng'
@@ -106,6 +110,9 @@ class TankScreen(Screen):
         if not self.state.is_terminal():
             self._request_step()
 
+    def reset(self):
+        self._restart()
+
     def handle(self, event):
         if self.back_btn.handle(event) or self.tabs.handle(event):
             return
@@ -123,59 +130,72 @@ class TankScreen(Screen):
             if w.handle(event):
                 return
 
+    def _animate(self, dt):
+        self.booms = [(p, age + dt) for p, age in self.booms if age + dt < 0.35]
+        if self.anim < 1.0:
+            self.anim = min(1.0, self.anim + dt / min(0.45, 0.9 / self.speed_slider.value))
+            if self.anim == 1.0:
+                self.booms += [(end, 0.0) for _, end, hit in self.state.trails if hit and self.state.inside(end)]
+
     def update(self, dt):
         if self.tabs.active == 1:
             self.metrics.update(dt)
             return
+        self._animate(dt)
+        if self.anim < 1.0:
+            return
         if self.pending_step is not None:
             acts, st = self.pending_step
             self.pending_step = None
-            self.state = self.state.step(acts)
+            self.prev, self.state, self.anim = self.state, self.state.step(acts), 0.0
             self.stats = st
-        if not self.paused and not self.state.is_terminal():
+        if self.anim == 1.0 and not self.paused and not self.state.is_terminal():
             self.accum += dt * self.speed_slider.value
             if self.accum >= 1.0:
                 self.accum = 0.0
                 self._request_step()
 
+    def _health(self, surface, pos, ratio):
+        bar = pygame.Rect(int(pos[0]) + 5, int(pos[1]) - 2, self.CELL - 10, 6)
+        draw_rect(surface, bar, (255, 255, 255), radius=3)
+        draw_rect(surface, pygame.Rect(bar.x, bar.y, int(bar.w * max(0, ratio)), bar.h), THEME['ok'], radius=3)
+
     def _draw_board(self, surface):
         box = pygame.Rect(24, 122, 740, 610)
         draw_rect(surface, box, THEME['panel'], radius=10, border=1, border_color=THEME['border'])
-        s = self.state
-        cell = min((box.w - 36) / s.w, (box.h - 36) / s.h)
-        ox = box.x + (box.w - cell * s.w) / 2
-        oy = box.y + (box.h - cell * s.h) / 2
+        s, t, size = self.state, self.anim, self.CELL
+        shown = self.prev if t < 1.0 else s
+        ox, oy = box.centerx - size * s.w // 2, box.centery - size * s.h // 2
+        at = lambda p: (ox + p[0] * size, oy + p[1] * size)
+        mix = lambda a, b, k: (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+        mid = lambda p: (ox + (p[0] + 0.5) * size, oy + (p[1] + 0.5) * size)
         for y in range(s.h):
             for x in range(s.w):
-                r = pygame.Rect(int(ox + x * cell), int(oy + y * cell), int(cell) + 1, int(cell) + 1)
-                pygame.draw.rect(surface, (30, 37, 48) if (x + y) % 2 == 0 else (26, 32, 42), r)
-                pygame.draw.rect(surface, (42, 50, 66), r, 1)
-        for (wx, wy), w in s.walls.items():
-            r = pygame.Rect(int(ox + wx * cell) + 3, int(oy + wy * cell) + 3, int(cell) - 6, int(cell) - 6)
-            draw_rect(surface, r, (130, 92, 68), radius=4, border=1, border_color=(180, 130, 95))
-            TextLabel(r, str(w.hp), 13, THEME['text'], True, 'center').draw(surface)
-        colors = [(82, 156, 255), (240, 98, 108)]
-        for i, b in enumerate(s.bases):
-            if not b.alive:
-                continue
-            r = pygame.Rect(int(ox + b.pos[0] * cell) + 4, int(oy + b.pos[1] * cell) + 4, int(cell) - 8, int(cell) - 8)
-            draw_rect(surface, r, colors[i], radius=6, border=2, border_color=THEME['text'])
-            TextLabel(r, f'B{b.hp}', 14, (15, 20, 30), True, 'center').draw(surface)
-        for i, t in enumerate(s.tanks):
-            if not t.alive:
-                continue
-            cx = int(ox + (t.pos[0] + 0.5) * cell)
-            cy = int(oy + (t.pos[1] + 0.5) * cell)
-            rad = int(cell * 0.34)
-            pygame.draw.circle(surface, colors[i], (cx, cy), rad)
-            pygame.draw.circle(surface, THEME['text'], (cx, cy), rad, 2)
-            dx, dy = t.dir.value
-            pygame.draw.line(surface, THEME['warn'], (cx, cy), (cx + int(dx * rad * 1.15), cy + int(dy * rad * 1.15)), 5)
-            TextLabel((cx - 16, cy - 10, 32, 20), str(t.hp), 13, (15, 20, 30), True, 'center').draw(surface)
-        for b in s.bullets:
-            cx = int(ox + (b.pos[0] + 0.5) * cell)
-            cy = int(oy + (b.pos[1] + 0.5) * cell)
-            pygame.draw.circle(surface, THEME['warn'], (cx, cy), max(4, int(cell * 0.13)))
+                pygame.draw.rect(surface, (232, 247, 226) if (x + y) % 2 else (243, 252, 238), (*at((x, y)), size, size))
+        for pos, wall in shown.walls.items():
+            surface.blit(sprite('wall', size), at(pos))
+            self._health(surface, at(pos), wall.hp / 3)
+        for i, color in enumerate((BLUE, RED)):
+            base, tank = shown.bases[i], shown.tanks[i]
+            if base.alive:
+                surface.blit(sprite('base', size, color), at(base.pos))
+                self._health(surface, at(base.pos), base.hp / 9)
+            if tank.alive:
+                pos = mix(at(self.prev.tanks[i].pos), at(s.tanks[i].pos), min(1.0, t * 1.5))
+                surface.blit(pygame.transform.rotate(sprite('tank', size, color), self.ANGLES[s.tanks[i].dir]), pos)
+                self._health(surface, pos, tank.hp / 6)
+        if t < 1.0:
+            for start, end, _ in s.trails:
+                last = (max(-0.5, min(s.w - 0.5, end[0])), max(-0.5, min(s.h - 0.5, end[1])))
+                for k in range(7, -1, -1):
+                    pos = mix(mid(start), mid(last), max(0.0, t - k * 0.04))
+                    pygame.draw.circle(surface, (255, 140 + k * 14, 40 + k * 20), pos, 7 - k * 0.7)
+        else:
+            for bullet in s.bullets:
+                pygame.draw.circle(surface, (255, 140, 40), mid(bullet.pos), 7)
+        for pos, age in self.booms:
+            for radius, color in ((24, (255, 150, 60)), (16, GOLD), (8, (255, 250, 200))):
+                pygame.draw.circle(surface, color, mid(pos), radius * (0.4 + age * 2))
 
     def draw(self, surface):
         surface.fill(THEME['bg'])

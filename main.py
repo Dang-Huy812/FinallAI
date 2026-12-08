@@ -1,4 +1,6 @@
+from textwrap import wrap
 import pygame
+from common.art import sprite
 from common.screen import Screen, ScreenManager
 from common.ui import THEME, TextLabel, draw_rect
 from kakuro.screen import KakuroScreen
@@ -39,15 +41,15 @@ class MenuScreen(Screen):
             hov = i == self.hovered
             draw_rect(surface, r, THEME['card_hover'] if hov else THEME['card'], radius=14, border=2 if hov else 1, border_color=accent if hov else THEME['border'])
             draw_rect(surface, pygame.Rect(r.x + 24, r.y + 24, 64, 8), accent, radius=4)
+            surface.blit(sprite(('queen', 'tank', 'grid')[i], 84), (r.right - 108, r.y + 24))
             TextLabel((r.x + 24, r.y + 56, r.w - 48, 40), title, 28, THEME['text'], True).draw(surface)
             TextLabel((r.x + 24, r.y + 106, r.w - 48, 28), sub, 15, accent, True).draw(surface)
-            TextLabel((r.x + 24, r.y + 160, r.w - 48, 28), desc[:46], 14, THEME['muted']).draw(surface)
-            if len(desc) > 46:
-                TextLabel((r.x + 24, r.y + 186, r.w - 48, 28), desc[46:], 14, THEME['muted']).draw(surface)
+            for j, line in enumerate(wrap(desc, 40)):
+                TextLabel((r.x + 24, r.y + 160 + j * 26, r.w - 48, 28), line, 14, THEME['muted']).draw(surface)
             btn = pygame.Rect(r.x + 24, r.bottom - 72, r.w - 48, 44)
             draw_rect(surface, btn, accent if hov else THEME['panel'], radius=8, border=1, border_color=accent)
-            TextLabel(btn, 'Mở trò chơi →', 15, (15, 20, 30) if hov else THEME['text'], True, 'center').draw(surface)
-        TextLabel((40, 680, 1200, 28), 'Nhấn ESC trong màn hình trò chơi để quay lại menu chính', 13, THEME['muted'], align='center').draw(surface)
+            TextLabel(btn, 'Mở trò chơi →', 15, (255, 255, 255) if hov else THEME['text'], True, 'center').draw(surface)
+        TextLabel((40, 680, 1200, 28), 'Nhấn ESC trong màn hình trò chơi để mở menu tạm dừng', 13, THEME['muted'], align='center').draw(surface)
 
 
 def main():

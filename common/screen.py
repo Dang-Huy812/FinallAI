@@ -31,6 +31,33 @@ class ScreenManager:
         self.screens = {}
         self.current = None
         self.toast = Toast()
+        self.paused = False
+        items = [('Tiếp tục', self.resume, 'ok'), ('Reset', self.reset, 'accent'), ('Xuất số liệu', self.export, 'warn'),
+                 ('Menu chính', lambda: self.go('menu'), 'muted'), ('Thoát', lambda: pygame.event.post(pygame.event.Event(pygame.QUIT)), 'danger')]
+        self.pause_buttons = [Button((510, 220 + i * 62, 260, 48), text, action, THEME[color], THEME[color], (255, 255, 255), 17)
+                              for i, (text, action, color) in enumerate(items)]
+
+    def pause(self):
+        self.paused = True
+
+    def resume(self):
+        self.paused = False
+
+    def reset(self):
+        self.screens[self.current].reset()
+        self.resume()
+
+    def export(self):
+        self.screens[self.current].metrics._export()
+
+    def draw_pause(self, surface):
+        veil = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
+        veil.fill((235, 244, 255, 200))
+        surface.blit(veil, (0, 0))
+        draw_rect(surface, pygame.Rect(470, 130, 340, 420), THEME['panel'], radius=20, border=2, border_color=THEME['border'])
+        TextLabel((470, 150, 340, 48), 'TẠM DỪNG', 26, THEME['accent'], True, 'center').draw(surface)
+        for button in self.pause_buttons:
+            button.draw(surface)
 
     def register(self, name, screen):
         self.screens[name] = screen
@@ -38,6 +65,7 @@ class ScreenManager:
             self.current = name
 
     def go(self, name):
+        self.paused = False
         if name in self.screens:
             self.current = name
             scr = self.screens[name]
@@ -46,19 +74,22 @@ class ScreenManager:
 
     def handle(self, event):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE and self.current != 'menu':
-            self.go('menu')
-            return
-        if self.current:
+            self.paused = not self.paused
+        elif self.paused:
+            any(button.handle(event) for button in self.pause_buttons)
+        elif self.current:
             self.screens[self.current].handle(event)
 
     def update(self, dt):
         self.toast.update(dt)
-        if self.current:
+        if self.current and not self.paused:
             self.screens[self.current].update(dt)
 
     def draw(self, surface):
         if self.current:
             self.screens[self.current].draw(surface)
+        if self.paused:
+            self.draw_pause(surface)
         self.toast.draw(surface)
 
 
@@ -89,7 +120,7 @@ class MetricsTab:
         self.table_view = TableView((24, 174, 720, 480))
         self.chart_view = ChartView((760, 214, 496, 440))
         self.col_sel = Selector((760, 174, 260, 32), [], 0, lambda _: self._sync_chart(), 'Cột')
-        self.run_btn = Button((24, 672, 170, 38), 'Chạy thí nghiệm', self._start_run, THEME['accent'], THEME['accent_hover'], (15, 20, 30))
+        self.run_btn = Button((24, 672, 170, 38), 'Chạy thí nghiệm', self._start_run, THEME['accent'], THEME['accent_hover'], (255, 255, 255))
         self.export_btn = Button((206, 672, 130, 38), 'Xuất file', self._export)
         self.open_btn = Button((348, 672, 190, 38), 'Mở thư mục kết quả', lambda: open_folder(ROOT / 'results' / self.game))
         self.load_existing()

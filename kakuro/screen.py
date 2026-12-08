@@ -13,12 +13,12 @@ MAX_EVENTS = 20000
 class KakuroScreen(Screen):
     def __init__(self, manager):
         self.manager = manager
-        self.back_btn = Button((24, 18, 110, 36), 'Về menu', lambda: self.manager.go('menu'))
+        self.back_btn = Button((24, 18, 110, 36), 'Menu (Esc)', self.manager.pause)
         self.tabs = TabBar((160, 18, 340, 36), ['Mô phỏng', 'Số liệu'])
         boards = self._discover_boards()
         self.board_sel = Selector((744, 142, 240, 34), boards, 0, lambda _: self._load_board(), 'Bàn')
         self.cfg_sel = Selector((994, 142, 240, 34), list(Benchmark.CONFIGS.keys()), 3, label='Cấu hình')
-        self.solve_btn = Button((744, 188, 160, 36), 'Giải & phát lại', self._solve_async, THEME['accent'], THEME['accent_hover'], (15, 20, 30))
+        self.solve_btn = Button((744, 188, 160, 36), 'Giải & phát lại', self._solve_async, THEME['accent'], THEME['accent_hover'], (255, 255, 255))
         self.prune_btn = Button((914, 188, 150, 36), 'Hiện prune: BẬT', self._toggle_prune)
         self.prev_btn = Button((744, 236, 90, 34), 'Lùi', lambda: self._step(-1))
         self.next_btn = Button((844, 236, 90, 34), 'Tới', lambda: self._step(1))
@@ -137,6 +137,9 @@ class KakuroScreen(Screen):
 
         threading.Thread(target=worker, daemon=True).start()
 
+    def reset(self):
+        self._load_board()
+
     def handle(self, event):
         if self.back_btn.handle(event) or self.tabs.handle(event):
             return
@@ -186,10 +189,10 @@ class KakuroScreen(Screen):
                 rect = pygame.Rect(int(ox + c * cell), int(oy + r * cell), int(cell) + 1, int(cell) + 1)
                 v = b.cells[r][c]
                 if v is not None:
-                    pygame.draw.rect(surface, (20, 24, 34), rect)
+                    pygame.draw.rect(surface, (218, 230, 246), rect)
                     pygame.draw.rect(surface, THEME['border'], rect, 1)
                     if v != (0, 0):
-                        pygame.draw.line(surface, THEME['border'], rect.topleft, rect.bottomright, 1)
+                        pygame.draw.line(surface, (140, 168, 205), rect.topleft, rect.bottomright, 1)
                         down, right = v
                         if down:
                             img = clue_f.render(str(down), True, THEME['warn'])
@@ -199,14 +202,14 @@ class KakuroScreen(Screen):
                             surface.blit(img, (rect.right - img.get_width() - 5, rect.y + 3))
                     continue
 
-                bg = (42, 50, 66)
+                bg = (255, 255, 255)
                 if ev and ev.cell == (r, c):
                     if ev.kind == 'assign':
-                        bg = (42, 92, 72)
+                        bg = (196, 242, 212)
                     elif ev.kind == 'unassign':
-                        bg = (110, 74, 38)
+                        bg = (255, 224, 180)
                     elif ev.kind == 'prune':
-                        bg = (98, 42, 50)
+                        bg = (255, 204, 210)
                 pygame.draw.rect(surface, bg, rect)
                 pygame.draw.rect(surface, THEME['border'], rect, 1)
 
