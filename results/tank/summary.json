@@ -3,7 +3,7 @@
     {
       "depth": 1,
       "config": "Minimax",
-      "time_s": 0.0005333,
+      "time_s": 0.000938,
       "nodes": 36,
       "action": "MOVE_UP",
       "nodes_vs_minimax": 1.0,
@@ -12,7 +12,7 @@
     {
       "depth": 1,
       "config": "AlphaBeta",
-      "time_s": 0.0001618,
+      "time_s": 0.0001785,
       "nodes": 11,
       "action": "MOVE_UP",
       "nodes_vs_minimax": 0.3055555556,
@@ -21,7 +21,7 @@
     {
       "depth": 1,
       "config": "HeuristicMinimax",
-      "time_s": 0.0007311,
+      "time_s": 0.0009028,
       "nodes": 36,
       "action": "FIRE",
       "nodes_vs_minimax": 1.0,
@@ -30,7 +30,7 @@
     {
       "depth": 1,
       "config": "HeuristicAlphaBeta",
-      "time_s": 0.0003309,
+      "time_s": 0.0004339,
       "nodes": 11,
       "action": "FIRE",
       "nodes_vs_minimax": 0.3055555556,
@@ -39,7 +39,7 @@
     {
       "depth": 2,
       "config": "Minimax",
-      "time_s": 0.0148108,
+      "time_s": 0.0158203,
       "nodes": 1125,
       "action": "MOVE_UP",
       "nodes_vs_minimax": 1.0,
@@ -48,7 +48,7 @@
     {
       "depth": 2,
       "config": "AlphaBeta",
-      "time_s": 0.0010834,
+      "time_s": 0.0012986,
       "nodes": 76,
       "action": "MOVE_UP",
       "nodes_vs_minimax": 0.0675555556,
@@ -57,7 +57,7 @@
     {
       "depth": 2,
       "config": "HeuristicMinimax",
-      "time_s": 0.0213267,
+      "time_s": 0.0232392,
       "nodes": 1125,
       "action": "FIRE",
       "nodes_vs_minimax": 1.0,
@@ -66,7 +66,7 @@
     {
       "depth": 2,
       "config": "HeuristicAlphaBeta",
-      "time_s": 0.0023237,
+      "time_s": 0.0023496,
       "nodes": 76,
       "action": "FIRE",
       "nodes_vs_minimax": 0.0675555556,
@@ -75,7 +75,7 @@
     {
       "depth": 3,
       "config": "Minimax",
-      "time_s": 0.4313896,
+      "time_s": 0.4537496,
       "nodes": 32796,
       "action": "MOVE_UP",
       "nodes_vs_minimax": 1.0,
@@ -84,7 +84,7 @@
     {
       "depth": 3,
       "config": "AlphaBeta",
-      "time_s": 0.0100151,
+      "time_s": 0.0098546,
       "nodes": 680,
       "action": "MOVE_UP",
       "nodes_vs_minimax": 0.0207342359,
@@ -93,7 +93,7 @@
     {
       "depth": 3,
       "config": "HeuristicMinimax",
-      "time_s": 0.610702,
+      "time_s": 0.6591421,
       "nodes": 32796,
       "action": "FIRE",
       "nodes_vs_minimax": 1.0,
@@ -102,7 +102,7 @@
     {
       "depth": 3,
       "config": "HeuristicAlphaBeta",
-      "time_s": 0.0113496,
+      "time_s": 0.0111021,
       "nodes": 397,
       "action": "FIRE",
       "nodes_vs_minimax": 0.0121051348,
@@ -119,7 +119,7 @@
       "losses": 1,
       "avg_turns": 8.6666666667,
       "avg_nodes": 6218.0,
-      "avg_time_s": 0.081333
+      "avg_time_s": 0.0916403333
     },
     {
       "config": "AlphaBeta",
@@ -130,7 +130,7 @@
       "losses": 1,
       "avg_turns": 8.6666666667,
       "avg_nodes": 595.6666666667,
-      "avg_time_s": 0.0084396667
+      "avg_time_s": 0.0101198667
     },
     {
       "config": "HeuristicMinimax",
@@ -141,7 +141,7 @@
       "losses": 0,
       "avg_turns": 3.0,
       "avg_nodes": 2151.0,
-      "avg_time_s": 0.0404715
+      "avg_time_s": 0.0476377333
     },
     {
       "config": "HeuristicAlphaBeta",
@@ -152,7 +152,7 @@
       "losses": 0,
       "avg_turns": 3.0,
       "avg_nodes": 172.0,
-      "avg_time_s": 0.0054288333
+      "avg_time_s": 0.0057946
     }
   ],
   "duel": [
@@ -164,8 +164,8 @@
       "turns": 10,
       "nodes0": 6769,
       "nodes1": 633,
-      "time0_s": 0.0865845,
-      "time1_s": 0.0090098
+      "time0_s": 0.0938432,
+      "time1_s": 0.0097411
     },
     {
       "player0": "Minimax",
@@ -175,8 +175,8 @@
       "turns": 4,
       "nodes0": 3121,
       "nodes1": 3121,
-      "time0_s": 0.0412178,
-      "time1_s": 0.0599806
+      "time0_s": 0.0423598,
+      "time1_s": 0.0600557
     },
     {
       "player0": "Minimax",
@@ -186,8 +186,8 @@
       "turns": 4,
       "nodes0": 3121,
       "nodes1": 215,
-      "time0_s": 0.0412831,
-      "time1_s": 0.0071036
+      "time0_s": 0.044414,
+      "time1_s": 0.0060985
     },
     {
       "player0": "AlphaBeta",
@@ -197,8 +197,8 @@
       "turns": 10,
       "nodes0": 651,
       "nodes1": 6769,
-      "time0_s": 0.0109036,
-      "time1_s": 0.0886286
+      "time0_s": 0.0097592,
+      "time1_s": 0.089959
     },
     {
       "player0": "AlphaBeta",
@@ -208,8 +208,8 @@
       "turns": 4,
       "nodes0": 486,
       "nodes1": 3121,
-      "time0_s": 0.0079232,
-      "time1_s": 0.0606309
+      "time0_s": 0.0075726,
+      "time1_s": 0.0619212
     },
     {
       "player0": "AlphaBeta",
@@ -219,8 +219,8 @@
       "turns": 4,
       "nodes0": 486,
       "nodes1": 215,
-      "time0_s": 0.0071215,
-      "time1_s": 0.0060416
+      "time0_s": 0.0075158,
+      "time1_s": 0.0065293
     },
     {
       "player0": "HeuristicMinimax",
@@ -230,8 +230,8 @@
       "turns": 4,
       "nodes0": 3121,
       "nodes1": 3121,
-      "time0_s": 0.060476,
-      "time1_s": 0.0424354
+      "time0_s": 0.0646627,
+      "time1_s": 0.0453496
     },
     {
       "player0": "HeuristicMinimax",
@@ -241,8 +241,8 @@
       "turns": 4,
       "nodes0": 3121,
       "nodes1": 464,
-      "time0_s": 0.0586697,
-      "time1_s": 0.0066651
+      "time0_s": 0.0577518,
+      "time1_s": 0.0068428
     },
     {
       "player0": "HeuristicMinimax",
@@ -252,8 +252,8 @@
       "turns": 3,
       "nodes0": 3160,
       "nodes1": 180,
-      "time0_s": 0.0597021,
-      "time1_s": 0.0053658
+      "time0_s": 0.0597793,
+      "time1_s": 0.0052006
     },
     {
       "player0": "HeuristicAlphaBeta",
@@ -263,8 +263,8 @@
       "turns": 4,
       "nodes0": 215,
       "nodes1": 3121,
-      "time0_s": 0.0070036,
-      "time1_s": 0.0419704
+      "time0_s": 0.0067602,
+      "time1_s": 0.0520385
     },
     {
       "player0": "HeuristicAlphaBeta",
@@ -274,8 +274,8 @@
       "turns": 4,
       "nodes0": 215,
       "nodes1": 464,
-      "time0_s": 0.0062735,
-      "time1_s": 0.0074884
+      "time0_s": 0.0074848,
+      "time1_s": 0.0083493
     },
     {
       "player0": "HeuristicAlphaBeta",
@@ -285,8 +285,8 @@
       "turns": 3,
       "nodes0": 180,
       "nodes1": 3160,
-      "time0_s": 0.0049843,
-      "time1_s": 0.0600891
+      "time0_s": 0.0055028,
+      "time1_s": 0.0688014
     }
   ]
 }
